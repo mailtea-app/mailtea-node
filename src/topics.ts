@@ -63,7 +63,14 @@ export class Topics {
     );
   }
 
-  /** Update a topic. */
+  /**
+   * Update a topic. While a draft, scheduled or sending post carries a public
+   * topic, changing its `visibility` or `default_subscription` fails with a
+   * 409 `MailteaError` (`code` `topic_in_use`) and nothing is changed. Remove
+   * the topic from those posts in Mailtea Studio, or wait until they are sent.
+   * Renaming it, editing its description and making a private topic public
+   * always work.
+   */
   update(id: string, input: UpdateTopicInput): Promise<Topic> {
     // The topics API reads publication_id from the query string; the rest of the
     // fields go in the body.
@@ -74,7 +81,13 @@ export class Topics {
     );
   }
 
-  /** Delete a topic. */
+  /**
+   * Delete a topic. A public topic that a draft, scheduled or sending post
+   * carries cannot be deleted: it fails with a 409 `MailteaError` (`code`
+   * `topic_in_use`) and nothing is deleted. Remove the topic from those posts
+   * in Mailtea Studio, or wait until they are sent, first. A private topic can
+   * always be deleted.
+   */
   delete(
     id: string,
     params: { publication_id: string }

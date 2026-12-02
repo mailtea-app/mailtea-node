@@ -95,7 +95,10 @@ export class Segments {
    * Delete a segment. A segment that a draft, scheduled or sending post
    * targets cannot be deleted: it fails with a 409 `MailteaError` (`code`
    * `segment_in_use`) and nothing is deleted. Point those posts at another
-   * segment, or set their `segment_id` to `null`, first.
+   * segment, or set their `segment_id` to `null`, first. The error message
+   * names the segment and how many posts are in the way, never the posts. The
+   * API's 409 body lists them in `posts` only when the key can read posts
+   * (`issues:read`).
    */
   delete(
     id: string,
