@@ -63,6 +63,7 @@ export type DomainRefusalCode =
   | "invalid_region"
   | "region_not_available"
   | "region_immutable"
+  | "region_requires_paid_plan"
   | "tls_not_available"
   | "tracking_subdomain_invalid"
   | "tracking_not_available"
@@ -211,7 +212,9 @@ export interface CreateDomainInput {
   proxy_target?: string;
   /**
    * Where this domain sends from. Defaults to the deployment's default region,
-   * and cannot be changed afterwards.
+   * and cannot be changed afterwards. On Mailtea Cloud any region other than
+   * the default (US West) needs a paid plan; a free team is refused with
+   * `region_requires_paid_plan`.
    */
   region?: DomainRegion;
   /** TLS policy for this domain's mail. Defaults to `opportunistic`. */
@@ -396,7 +399,10 @@ export interface VerifiedDomainClaim extends DomainClaim {
 export interface CreateDomainClaimInput {
   publication_id: string;
   name: string;
-  /** Where the claimed domain will send from. Defaults to the default region. */
+  /**
+   * Where the claimed domain will send from. Defaults to the default region.
+   * Other regions need a paid plan on Mailtea Cloud (`region_requires_paid_plan`).
+   */
   region?: DomainRegion;
   /**
    * What the claimed domain is for, the same values as on `domains.create`.
